@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKA Emergency | MedQuest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="game-page">
+
+    <!-- Story Introduction -->
+    <section id="story-screen" class="story-screen">
+
+        <div class="story-intro">
+            <h1>DKA Emergency</h1>
+           <p>هر تصمیم تو می‌تونه تفاوت ایجاد کنه!</p>
+            <label for="player-name">دکتر جان، اسمت رو وارد کن </label>
+            <input
+                type="text"
+                id="player-name"
+                placeholder="نام خود را وارد کنید"
+                maxlength="20"
+            >
+
+           <button id="start-story">بزن بریم!</button>
+        </div>
+<!-- Character Customization -->
+<div id="customization-screen" class="customization-screen" hidden>
+<div class="character-preview">
+    <div id="character-preview">👨‍⚕️</div>
+    <div id="outfit-preview">لباس پزشکی</div>
+</div>
+
+    <div class="customization-options">
+
+        <h2>شخصیتت رو بساز</h2>
+
+        <label for="hair-style">مدل مو</label>
+        <select id="hair-style">
+            <option value="short">موی کوتاه</option>
+            <option value="long">موی بلند</option>
+            <option value="scarf">روسری</option>
+        </select>
+
+        <label for="outfit-style">لباس</label>
+        <select id="outfit-style">
+            <option value="scrubs">لباس پزشکی</option>
+            <option value="coat">روپوش سفید</option>
+        </select>
+
+        <button id="confirm-character">تأیید و ادامه</button>
+
+    </div>
+
+</div>
+<!-- Bedroom Cinematic Scene -->
+<div id="cinematic-screen" class="cinematic-screen" hidden>
+
+    <div class="bedroom-scene">
+
+        <div class="bedroom-character"></div>
+
+        <div class="cinematic-dialogue">
+            <p id="cinematic-dialogue-text">
+                
+                <p id="cinematic-dialogue-text">
+    فردا اولین شیفت طرحته... بالاخره زمانش رسید...
+</p>
+            </p>
+
+            <button id="next-cinematic">ادامه</button>
+        </div>
+
+    </div>
+
+</div>
+        <!-- Dialogue Box -->
+        <div id="dialogue-box" class="dialogue-box" hidden>
+
+            <div class="character-portrait">
+                👩‍⚕️
+            </div>
+
+            <div class="dialogue-content">
+                <h3 id="speaker-name">راوی</h3>
+                <p id="dialogue-text"></p>
+
+                <button id="next-dialogue">
+                    ادامه
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Hospital Scene -->
+    <main id="hospital-scene" hidden>
+
+        <header>
+            <h1>MedQuest</h1>
+            <p>DKA Emergency</p>
+        </header>
+
+        <h2 class="room-title">اتاق اورژانس</h2>
+
+        <div class="hospital-room">
+
+            <div class="room-label">EMERGENCY ROOM</div>
+
+            <div class="bed">
+                <div class="pillow"></div>
+                <div class="patient">🧑‍🦽</div>
+            </div>
+
+            <div class="monitor">
+                <span>♥ HR</span>
+                <strong>112</strong>
+                <span>SpO₂ 94%</span>
+            </div>
+
+            <div class="iv">💧</div>
+
+            <div class="nurse-desk">
+                🩺<br>میز پرستار
+            </div>
+
+            <div class="doctor">👨‍⚕️</div>
+
+            <div class="door">🚪</div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

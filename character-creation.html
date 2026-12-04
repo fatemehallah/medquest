@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ساخت پزشک | MedQuest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="creation-page">
+
+    <header>
+        <h1>MedQuest</h1>
+        <p>شخصیت خودت را بساز</p>
+    </header>
+
+    <main class="character-creation">
+
+        <h2>به MedQuest خوش آمدی!</h2>
+        <p>قبل از شروع شیفت، پزشک خودت را طراحی کن.</p>
+
+        <section class="character-preview">
+            <h3>پیش‌نمایش پزشک</h3>
+            <div id="doctor-preview">
+                پزشک شما
+            </div>
+        </section>
+
+        <section class="customization">
+
+            <label for="player-name">نام شما:</label>
+            <input
+                type="text"
+                id="player-name"
+                placeholder="نام خود را وارد کنید"
+                maxlength="20"
+            >
+
+            <h3>شخصی‌سازی ظاهر</h3>
+
+            <label for="skin">رنگ پوست:</label>
+            <select id="skin">
+                <option value="light">روشن</option>
+                <option value="medium">گندمی</option>
+                <option value="tan">سبزه</option>
+                <option value="dark">تیره</option>
+            </select>
+
+            <label for="hairstyle">مدل مو:</label>
+            <select id="hairstyle">
+                <option value="short">موی کوتاه</option>
+                <option value="long">موی بلند</option>
+                <option value="ponytail">دم‌اسبی</option>
+                <option value="wavy">موی موج‌دار</option>
+                <option value="bun">موی جمع‌شده</option>
+                <option value="hijab">روسری</option>
+            </select>
+
+            <label for="hair-color">رنگ مو:</label>
+            <select id="hair-color">
+                <option value="brown">قهوه‌ای</option>
+                <option value="black">مشکی</option>
+                <option value="blonde">بلوند</option>
+                <option value="red">قرمز</option>
+                <option value="gray">خاکستری</option>
+            </select>
+
+            <label for="outfit">لباس:</label>
+            <select id="outfit">
+                <option value="coat">روپوش سفید</option>
+                <option value="blue">اسکراب آبی</option>
+                <option value="green">اسکراب سبز</option>
+            </select>
+
+            <label for="accessory">اکسسوری:</label>
+            <select id="accessory">
+                <option value="stethoscope">گوشی پزشکی</option>
+                <option value="glasses">عینک</option>
+                <option value="mask">ماسک</option>
+                <option value="none">بدون اکسسوری</option>
+            </select>
+
+            <label>رنگ روسری:</label>
+<span>سفید</span>
+
+            <button id="start-game">
+                شروع شیفت اورژانس
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
