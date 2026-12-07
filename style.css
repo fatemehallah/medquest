@@ -655,3 +655,49 @@ body {
         grid-column: 1;
     }
 }
+/* Remove artificial nurse desk card */
+
+.hospital-room .nurse-desk {
+    display: block;
+    position: absolute;
+    left: 85%;
+    top: 77%;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    z-index: 8;
+    cursor: pointer;
+}
+
+.hospital-room .patient-file {
+    display: block;
+    font-size: 25px;
+}
+
+.hospital-room .desk-label {
+    display: none;
+}
+/* Remove artificial monitor card */
+
+.hospital-room .monitor {
+    display: block;
+    position: absolute;
+    left: 56%;
+    top: 25%;
+    width: 13%;
+    height: 18%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: transparent;
+    cursor: pointer;
+}
+
+.hospital-room .monitor span,
+.hospital-room .monitor strong {
+    display: none;
+}
