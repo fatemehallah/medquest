@@ -81,7 +81,7 @@ body {
 }
 
 .home-page .hero button {
-    background:red ;
+    background:#D8D0BF;
     color: white;
     border: 4px solid #B96651;
     padding: 15px 35px;
@@ -518,5 +518,145 @@ body {
 
     .cinematic-dialogue p {
         font-size: 14px;
+    }
+}
+
+/* =================================
+   CHARACTER CREATION - NEW DESIGN
+   ================================= */
+
+.creation-page {
+    background: #D8D0BF;
+    color: #294D48;
+    min-height: 100vh;
+}
+
+.creation-page header {
+    background: #477C78;
+    color: #F7F1E7;
+    text-align: center;
+    padding: 25px 15px;
+    border-bottom: 5px solid #365F5C;
+}
+
+.creation-page header h1 {
+    margin-bottom: 10px;
+}
+
+.creation-page .character-creation {
+    width: 92%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #F7F1E7;
+    border: 5px solid #477C78;
+    box-shadow: 8px 8px 0 rgba(41, 77, 72, 0.2);
+}
+
+.creation-page .character-creation > h2,
+.creation-page .character-creation > p {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.creation-page .character-preview {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 30px auto;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: #D8D0BF;
+    border: 4px solid #477C78;
+    border-radius: 0;
+}
+
+.creation-page #doctor-preview {
+    width: 100%;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F7F1E7;
+    border: 3px solid #477C78;
+}
+
+.creation-page .customization {
+    max-width: 600px;
+    margin: 35px auto 10px;
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 16px;
+    align-items: center;
+}
+
+.creation-page .customization h3 {
+    grid-column: 1 / -1;
+    color: #365F5C;
+    border-bottom: 3px solid #D98269;
+    padding-bottom: 12px;
+}
+
+.creation-page .customization label {
+    font-weight: bold;
+    color: #294D48;
+}
+
+.creation-page .customization input,
+.creation-page .customization select {
+    width: 100%;
+    padding: 13px;
+    background: white;
+    color: #294D48;
+    border: 2px solid #477C78;
+    border-radius: 0;
+    font-family: Tahoma, sans-serif;
+    font-size: 15px;
+}
+
+.creation-page .customization input:focus,
+.creation-page .customization select:focus {
+    outline: 3px solid #D98269;
+}
+
+.creation-page .customization button {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    padding: 16px;
+    background: #D98269;
+    color: white;
+    border: 4px solid #B96651;
+    border-radius: 0;
+    font-family: Tahoma, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 #9E5949;
+}
+
+.creation-page .customization button:hover {
+    background: #C76F58;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .creation-page .character-creation {
+        width: 94%;
+        padding: 18px;
+        margin: 20px auto;
+    }
+
+    .creation-page .customization {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .creation-page .customization h3,
+    .creation-page .customization button {
+        grid-column: 1;
     }
 }
