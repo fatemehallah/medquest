@@ -65,6 +65,12 @@ function checkCollision(nextX, nextY) {
 }
 
 document.addEventListener("keydown", function(event) {
+        if (
+        event.target.tagName === "INPUT" ||
+        event.target.tagName === "TEXTAREA"
+    ) {
+        return;
+    }
     let nextX = x;
     let nextY = y;
 
@@ -182,10 +188,10 @@ const cinematicDialogues = [
     "صبح روز بعد... بیمارستان طرح‌آباد",
     "دکتر! سریع بیاین! یک بیمار بدحال داریم!"
 ];
+const cinematicCharacter = document.getElementById("cinematic-character");
 
 let currentCinematicDialogue = 0;
-
-nextCinematicButton.addEventListener("click", function() {
+function nextDialogue() {
 
     currentCinematicDialogue++;
 
@@ -193,11 +199,41 @@ nextCinematicButton.addEventListener("click", function() {
 
         cinematicDialogueText.textContent =
             cinematicDialogues[currentCinematicDialogue];
+            if (currentCinematicDialogue === 4) {
+    cinematicCharacter.textContent = "👩‍⚕️";
+    cinematicCharacter.hidden = false;
+} else {
+    cinematicCharacter.hidden = true;
+}
 
     } else {
 
         cinematicScreen.hidden = true;
         document.getElementById("hospital-scene").hidden = false;
+
+    }
+
+}
+
+// Click on the button
+nextCinematicButton.addEventListener("click", nextDialogue);
+
+// Click anywhere on the dialogue box
+cinematicScreen.addEventListener("click", function(event) {
+
+    if (event.target === nextCinematicButton) return;
+
+    nextDialogue();
+
+});
+
+// Press Space to continue
+document.addEventListener("keydown", function(event) {
+
+    if (event.code === "Space" && !cinematicScreen.hidden) {
+
+        event.preventDefault();
+        nextDialogue();
 
     }
 

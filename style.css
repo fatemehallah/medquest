@@ -660,3 +660,91 @@ body {
         grid-column: 1;
     }
 }
+/* GAME START SCREEN - USING EXISTING HOME PAGE THEME */
+
+.game-page {
+    background: #D8D0BF;
+    color: #294D48;
+    min-height: 100vh;
+    font-family: Tahoma, sans-serif;
+}
+
+.game-page .story-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: #D8D0BF;
+}
+
+.game-page .story-intro {
+    width: 92%;
+    max-width: 550px;
+    padding: 35px;
+    text-align: center;
+    background: #F7F1E7;
+    border: 5px solid #477C78;
+    box-shadow: 8px 8px 0 rgba(41, 77, 72, 0.2);
+}
+
+.game-page .story-intro h1 {
+    color: #365F5C;
+    margin-bottom: 20px;
+}
+
+.game-page .story-intro p {
+    margin-bottom: 25px;
+    line-height: 2;
+}
+
+.game-page .story-intro label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.game-page .story-intro input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 2px solid #477C78;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.game-page .story-intro button {
+    width: 100%;
+    padding: 15px;
+    background: #D98269;
+    color: white;
+    border: 4px solid #B96651;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 #9E5949;
+}
+
+.game-page .story-intro button:hover {
+    background: #C76F58;
+}
+.cinematic-character {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    font-size: 42px;
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F7F1E7;
+    border: 2px solid #477C78;
+    border-radius: 6px 6px 0 0;
+    z-index: 2;
+}
+
+.cinematic-character[hidden] {
+    display: none;
+}
