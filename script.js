@@ -1,3 +1,6 @@
+// =================================
+// MEDQUEST - PLAYER MOVEMENT
+// =================================
 
 const doctor = document.querySelector(".doctor");
 const room = document.querySelector(".hospital-room");
@@ -14,14 +17,11 @@ const doctorSize = 45;
 const obstacles = [
     [3, 5, 18, 48],     // Medicine cabinet
     [19, 26, 30, 52],   // Small cart
-
-    [41, 34, 56, 62],   // Patient bed (smaller collision area)
-
+    [41, 34, 56, 62],   // Patient bed
     [55, 25, 65, 50],   // Monitor cabinet
     [67, 27, 98, 54],   // Medical counter
     [79, 47, 90, 63],   // Stool
     [69, 68, 98, 96],   // Doctor's desk
-
     [3, 65, 16, 96]     // Entrance door
 ];
 
@@ -30,7 +30,9 @@ doctor.style.left = x + "%";
 doctor.style.top = y + "%";
 doctor.style.zIndex = "10";
 
+
 function checkCollision(nextX, nextY) {
+
     const roomWidth = room.clientWidth;
     const roomHeight = room.clientHeight;
 
@@ -42,6 +44,7 @@ function checkCollision(nextX, nextY) {
     };
 
     for (const obstacle of obstacles) {
+
         const [left, top, right, bottom] = obstacle;
 
         const wall = {
@@ -64,17 +67,23 @@ function checkCollision(nextX, nextY) {
     return false;
 }
 
+
+// Keyboard movement
+
 document.addEventListener("keydown", function(event) {
-        if (
+
+    if (
         event.target.tagName === "INPUT" ||
         event.target.tagName === "TEXTAREA"
     ) {
         return;
     }
+
     let nextX = x;
     let nextY = y;
 
     switch (event.key.toLowerCase()) {
+
         case "arrowup":
         case "w":
             nextY -= speed / 10;
@@ -105,6 +114,7 @@ document.addEventListener("keydown", function(event) {
     nextY = Math.max(0, Math.min(88, nextY));
 
     if (!checkCollision(nextX, nextY)) {
+
         x = nextX;
         y = nextY;
 
@@ -112,7 +122,11 @@ document.addEventListener("keydown", function(event) {
         doctor.style.top = y + "%";
     }
 });
-// Character customization screen
+
+
+// =================================
+// CHARACTER CUSTOMIZATION
+// =================================
 
 const startButton = document.getElementById("start-story");
 const storyIntro = document.querySelector(".story-intro");
@@ -132,6 +146,8 @@ startButton.addEventListener("click", function() {
     customizationScreen.hidden = false;
 
 });
+
+
 // Live character preview
 
 const hairStyle = document.getElementById("hair-style");
@@ -144,17 +160,17 @@ function updateCharacterPreview() {
 
     if (hairStyle.value === "short") {
         characterPreview.textContent = "👨‍⚕️";
-    } 
+    }
     else if (hairStyle.value === "long") {
         characterPreview.textContent = "👩‍⚕️";
-    } 
+    }
     else if (hairStyle.value === "scarf") {
         characterPreview.textContent = "🧕🏻";
     }
 
     if (outfitStyle.value === "scrubs") {
         outfitPreview.textContent = "لباس پزشکی";
-    } 
+    }
     else if (outfitStyle.value === "coat") {
         outfitPreview.textContent = "روپوش سفید";
     }
@@ -164,22 +180,33 @@ hairStyle.addEventListener("change", updateCharacterPreview);
 outfitStyle.addEventListener("change", updateCharacterPreview);
 
 updateCharacterPreview();
-// Start bedroom cinematic
+
+
+// =================================
+// START CINEMATIC
+// =================================
 
 const confirmCharacterButton = document.getElementById("confirm-character");
 const cinematicScreen = document.getElementById("cinematic-screen");
 
 confirmCharacterButton.addEventListener("click", function() {
 
+    // Transfer selected character to the game
+    doctor.textContent = characterPreview.textContent;
+
     customizationScreen.hidden = true;
     cinematicScreen.hidden = false;
 
 });
 
-// Cinematic dialogue system
+
+// =================================
+// CINEMATIC DIALOGUE SYSTEM
+// =================================
 
 const nextCinematicButton = document.getElementById("next-cinematic");
 const cinematicDialogueText = document.getElementById("cinematic-dialogue-text");
+const cinematicCharacter = document.getElementById("cinematic-character");
 
 const cinematicDialogues = [
     "فردا اولین شیفت طرحته... بالاخره زمانش رسید...",
@@ -188,9 +215,9 @@ const cinematicDialogues = [
     "صبح روز بعد... بیمارستان طرح‌آباد",
     "دکتر! سریع بیاین! یک بیمار بدحال داریم!"
 ];
-const cinematicCharacter = document.getElementById("cinematic-character");
 
 let currentCinematicDialogue = 0;
+
 function nextDialogue() {
 
     currentCinematicDialogue++;
@@ -199,12 +226,14 @@ function nextDialogue() {
 
         cinematicDialogueText.textContent =
             cinematicDialogues[currentCinematicDialogue];
-            if (currentCinematicDialogue === 4) {
-    cinematicCharacter.textContent = "👩‍⚕️";
-    cinematicCharacter.hidden = false;
-} else {
-    cinematicCharacter.hidden = true;
-}
+
+        if (currentCinematicDialogue === 4) {
+            cinematicCharacter.textContent = "👩‍⚕️";
+            cinematicCharacter.hidden = false;
+        }
+        else {
+            cinematicCharacter.hidden = true;
+        }
 
     } else {
 
@@ -212,13 +241,16 @@ function nextDialogue() {
         document.getElementById("hospital-scene").hidden = false;
 
     }
-
 }
 
+
 // Click on the button
+
 nextCinematicButton.addEventListener("click", nextDialogue);
 
+
 // Click anywhere on the dialogue box
+
 cinematicScreen.addEventListener("click", function(event) {
 
     if (event.target === nextCinematicButton) return;
@@ -227,7 +259,9 @@ cinematicScreen.addEventListener("click", function(event) {
 
 });
 
+
 // Press Space to continue
+
 document.addEventListener("keydown", function(event) {
 
     if (event.code === "Space" && !cinematicScreen.hidden) {
