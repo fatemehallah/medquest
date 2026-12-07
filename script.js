@@ -169,3 +169,36 @@ confirmCharacterButton.addEventListener("click", function() {
     cinematicScreen.hidden = false;
 
 });
+
+// Cinematic dialogue system
+
+const nextCinematicButton = document.getElementById("next-cinematic");
+const cinematicDialogueText = document.getElementById("cinematic-dialogue-text");
+
+const cinematicDialogues = [
+    "فردا اولین شیفت طرحته... بالاخره زمانش رسید...",
+    "سال‌ها درس خوندی تا به اینجا برسی.",
+    "امیدوارم فردا روز آرومی باشه!",
+    "صبح روز بعد... بیمارستان طرح‌آباد",
+    "دکتر! سریع بیاین! یک بیمار بدحال داریم!"
+];
+
+let currentCinematicDialogue = 0;
+
+nextCinematicButton.addEventListener("click", function() {
+
+    currentCinematicDialogue++;
+
+    if (currentCinematicDialogue < cinematicDialogues.length) {
+
+        cinematicDialogueText.textContent =
+            cinematicDialogues[currentCinematicDialogue];
+
+    } else {
+
+        cinematicScreen.hidden = true;
+        document.getElementById("hospital-scene").hidden = false;
+
+    }
+
+});
