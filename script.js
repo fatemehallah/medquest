@@ -1,3 +1,4 @@
+
 // =================================
 // MEDQUEST - PLAYER MOVEMENT
 // =================================
@@ -5,24 +6,21 @@
 const doctor = document.querySelector(".doctor");
 const room = document.querySelector(".hospital-room");
 
-// Initial position
 let x = 50;
 let y = 78;
 
 const speed = 3;
 const doctorSize = 45;
 
-// Obstacles: left, top, right, bottom (percent)
-
 const obstacles = [
-    [3, 5, 18, 48],     // Medicine cabinet
-    [19, 26, 30, 52],   // Small cart
-    [41, 34, 56, 62],   // Patient bed
-    [55, 25, 65, 50],   // Monitor cabinet
-    [67, 27, 98, 54],   // Medical counter
-    [79, 47, 90, 63],   // Stool
-    [69, 68, 98, 96],   // Doctor's desk
-    [3, 65, 16, 96]     // Entrance door
+    [3, 5, 18, 48],
+    [19, 26, 30, 52],
+    [41, 34, 56, 62],
+    [55, 25, 65, 50],
+    [67, 27, 98, 54],
+    [79, 47, 90, 63],
+    [69, 68, 98, 96],
+    [3, 65, 16, 96]
 ];
 
 doctor.style.position = "absolute";
@@ -68,13 +66,34 @@ function checkCollision(nextX, nextY) {
 }
 
 
-// Keyboard movement
+function moveDoctor(nextX, nextY) {
+
+    if (interactionPanel && !interactionPanel.hidden) return;
+
+    nextX = Math.max(0, Math.min(94, nextX));
+    nextY = Math.max(0, Math.min(88, nextY));
+
+    if (!checkCollision(nextX, nextY)) {
+
+        x = nextX;
+        y = nextY;
+
+        doctor.style.left = x + "%";
+        doctor.style.top = y + "%";
+    }
+}
+
+
+// =================================
+// KEYBOARD MOVEMENT
+// =================================
 
 document.addEventListener("keydown", function(event) {
 
     if (
         event.target.tagName === "INPUT" ||
-        event.target.tagName === "TEXTAREA"
+        event.target.tagName === "TEXTAREA" ||
+        event.target.tagName === "SELECT"
     ) {
         return;
     }
@@ -110,17 +129,7 @@ document.addEventListener("keydown", function(event) {
 
     event.preventDefault();
 
-    nextX = Math.max(0, Math.min(94, nextX));
-    nextY = Math.max(0, Math.min(88, nextY));
-
-    if (!checkCollision(nextX, nextY)) {
-
-        x = nextX;
-        y = nextY;
-
-        doctor.style.left = x + "%";
-        doctor.style.top = y + "%";
-    }
+    moveDoctor(nextX, nextY);
 });
 
 
@@ -144,11 +153,12 @@ startButton.addEventListener("click", function() {
 
     storyIntro.hidden = true;
     customizationScreen.hidden = false;
-
 });
 
 
-// Live character preview
+// =================================
+// CHARACTER PREVIEW
+// =================================
 
 const hairStyle = document.getElementById("hair-style");
 const outfitStyle = document.getElementById("outfit-style");
@@ -191,12 +201,10 @@ const cinematicScreen = document.getElementById("cinematic-screen");
 
 confirmCharacterButton.addEventListener("click", function() {
 
-    // Transfer selected character to the game
     doctor.textContent = characterPreview.textContent;
 
     customizationScreen.hidden = true;
     cinematicScreen.hidden = false;
-
 });
 
 
@@ -239,28 +247,17 @@ function nextDialogue() {
 
         cinematicScreen.hidden = true;
         document.getElementById("hospital-scene").hidden = false;
-
     }
 }
 
-
-// Click on the button
-
 nextCinematicButton.addEventListener("click", nextDialogue);
-
-
-// Click anywhere on the dialogue box
 
 cinematicScreen.addEventListener("click", function(event) {
 
     if (event.target === nextCinematicButton) return;
 
     nextDialogue();
-
 });
-
-
-// Press Space to continue
 
 document.addEventListener("keydown", function(event) {
 
@@ -268,7 +265,204 @@ document.addEventListener("keydown", function(event) {
 
         event.preventDefault();
         nextDialogue();
+    }
+});
 
+
+// =================================
+// INTERACTION SYSTEM
+// =================================
+
+// Create interaction window
+
+const hospitalScene = document.getElementById("hospital-scene");
+
+const interactionPanel = document.createElement("div");
+
+interactionPanel.id = "interaction-panel";
+interactionPanel.hidden = true;
+
+interactionPanel.style.cssText = `
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90%, 420px);
+    padding: 25px;
+    background: #F7F1E7;
+    color: #294D48;
+    border: 4px solid #477C78;
+    border-radius: 12px;
+    z-index: 1000;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    font-family: Tahoma, sans-serif;
+`;
+
+hospitalScene.appendChild(interactionPanel);
+
+
+// Interaction data
+
+const interactionData = {
+
+    nurse: {
+        icon: "👩‍⚕️",
+        title: "خانم اناری",
+        description: "بخش تعامل با پرستار آماده اتصال به گفت‌وگوی بازی است."
+    },
+
+    patient: {
+        icon: "🤒",
+        title: "بیمار",
+        description: "بخش معاینه بیمار در مرحله بعد تکمیل خواهد شد."
+    },
+
+    monitor: {
+        icon: "🖥️",
+        title: "مانیتور بیمار",
+        description: `
+            <p>ضربان قلب: 112 bpm</p>
+            <p>اشباع اکسیژن: 94%</p>
+        `
+    },
+
+    file: {
+        icon: "📋",
+        title: "پرونده بیمار",
+        description: "بخش نمایش اطلاعات پرونده در مرحله بعد تکمیل خواهد شد."
+    }
+};
+
+
+// Show interaction panel
+
+function openInteraction(data) {
+
+    interactionPanel.innerHTML = `
+        <div style="font-size:45px; margin-bottom:12px;">
+            ${data.icon}
+        </div>
+
+        <h2 style="margin-bottom:15px;">
+            ${data.title}
+        </h2>
+
+        <div style="line-height:2; margin-bottom:20px;">
+            ${data.description}
+        </div>
+
+        <button id="close-interaction"
+            style="
+                background:#477C78;
+                color:white;
+                border:none;
+                padding:12px 25px;
+                border-radius:8px;
+                font-size:16px;
+                cursor:pointer;
+            ">
+            بستن
+        </button>
+    `;
+
+    interactionPanel.hidden = false;
+
+    document.getElementById("close-interaction")
+        .addEventListener("click", closeInteraction);
+}
+
+
+function closeInteraction() {
+    interactionPanel.hidden = true;
+}
+
+
+// =================================
+// CHECK DISTANCE
+// =================================
+
+function isDoctorNear(target) {
+
+    const doctorRect = doctor.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+
+    const doctorCenterX =
+        doctorRect.left + doctorRect.width / 2;
+
+    const doctorCenterY =
+        doctorRect.top + doctorRect.height / 2;
+
+    const targetCenterX =
+        targetRect.left + targetRect.width / 2;
+
+    const targetCenterY =
+        targetRect.top + targetRect.height / 2;
+
+    const distance = Math.hypot(
+        doctorCenterX - targetCenterX,
+        doctorCenterY - targetCenterY
+    );
+
+    return distance < 125;
+}
+
+
+// =================================
+// INTERACTABLE OBJECTS
+// =================================
+
+const interactables = [
+
+    {
+        selector: ".nurse",
+        data: interactionData.nurse
+    },
+
+    {
+        selector: ".patient",
+        data: interactionData.patient
+    },
+
+    {
+        selector: ".monitor",
+        data: interactionData.monitor
+    },
+
+    {
+        selector: ".patient-file",
+        data: interactionData.file
     }
 
+];
+
+
+interactables.forEach(function(item) {
+
+    const element = document.querySelector(item.selector);
+
+    if (!element) return;
+
+    element.style.cursor = "pointer";
+    element.style.touchAction = "manipulation";
+
+    element.addEventListener("click", function(event) {
+
+        event.stopPropagation();
+
+        if (!isDoctorNear(element)) {
+
+            alert("برای تعامل، ابتدا به این قسمت نزدیک شو!");
+
+            return;
+        }
+
+        openInteraction(item.data);
+    });
+
 });
+
+
+// =================================
+// END OF MEDQUEST SCRIPT
+// =================================
