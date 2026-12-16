@@ -337,6 +337,7 @@
         vitalsPanel.hidden = true;
         erDialogue.hidden = true;
         saveGame();
+        alert("ER CINEMATIC STARTED");
         runErCinematic();
     }
 
