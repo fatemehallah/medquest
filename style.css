@@ -1,589 +1,121 @@
-
 /* =================================
    MEDQUEST - GLOBAL DESIGN
 ================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Tahoma, sans-serif;
-    background: #D8D0BF;
-    color: #294D48;
-    image-rendering: pixelated;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-button,
-input {
-    font-family: inherit;
-}
-
-button {
-    cursor: pointer;
-    border: 2px solid #B96651;
-    background: #D98269;
-    color: #F7F1E7;
-    padding: 12px 24px;
-    font-size: 16px;
-    transition: 0.2s ease;
-}
-
-button:hover {
-    background: #B96651;
-    transform: translateY(-2px);
-}
-
-button:active {
-    transform: translateY(0);
-}
-
-.secondary-button {
-    background: #477C78;
-    border-color: #365F5C;
-}
-
-.secondary-button:hover {
-    background: #365F5C;
-}
-
-/* =================================
-   GAME INTRO
-================================= */
-
-.game-page {
-    min-height: 100vh;
-    padding: 20px;
-}
-
-.story-screen {
-    min-height: 90vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.story-intro {
-    width: min(100%, 520px);
-    padding: 40px 28px;
-    background: #F7F1E7;
-    border: 4px solid #477C78;
-    box-shadow: 8px 8px 0 #365F5C;
-    text-align: center;
-}
-
-.story-intro h1 {
-    font-size: 36px;
-    margin-bottom: 18px;
-    color: #365F5C;
-}
-
-.story-intro p {
-    margin-bottom: 30px;
-    line-height: 1.9;
-}
-
-.story-intro label {
-    display: block;
-    margin-bottom: 12px;
-}
-
-.story-intro input {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 20px;
-    border: 2px solid #477C78;
-    background: white;
-    color: #294D48;
-    font-size: 16px;
-    text-align: center;
-}
-
-.story-intro button {
-    width: 100%;
-    margin-top: 10px;
-}
-
-/* =================================
-   CHARACTER SELECTION
-================================= */
-
-.customization-screen {
-    width: min(100%, 650px);
-    margin: auto;
-    padding: 30px 20px;
-    background: #F7F1E7;
-    border: 4px solid #477C78;
-    box-shadow: 8px 8px 0 #365F5C;
-    text-align: center;
-}
-
-.character-preview {
-    margin-bottom: 25px;
-}
-
-#character-preview {
-    font-size: 100px;
-    margin-bottom: 10px;
-}
-
-#outfit-preview {
-    color: #477C78;
-    font-weight: bold;
-}
-
-.customization-options h2 {
-    margin-bottom: 12px;
-}
-
-.customization-options p {
-    margin-bottom: 24px;
-    line-height: 1.8;
-}
-
-.gender-options {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.gender-option {
-    width: 150px;
-    min-height: 150px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    background: #D8D0BF;
-    color: #294D48;
-    border: 3px solid #477C78;
-}
-
-.gender-option.selected {
-    background: #D9E7DF;
-    border: 4px solid #D98269;
-}
-
-.gender-emoji {
-    font-size: 55px;
-}
-
-#confirm-character {
-    width: 100%;
-}
-
-/* =================================
-   CINEMATIC
-================================= */
-
-.cinematic-screen {
-    width: min(100%, 950px);
-    margin: 30px auto;
-}
-
-.bedroom-scene {
-    min-height: 520px;
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 25px;
-    background: #477C78;
-    border: 5px solid #365F5C;
-    overflow: hidden;
-}
-
-.bedroom-character {
-    position: absolute;
-    top: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 100px;
-}
-
-.bedroom-character::after {
-    content: "🛏️";
-}
-
-.cinematic-dialogue {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    min-height: 150px;
-    padding: 24px;
-    background: #F7F1E7;
-    border: 4px solid #365F5C;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.cinematic-dialogue p {
-    line-height: 2;
-    font-size: 17px;
-}
-
-.cinematic-dialogue button {
-    align-self: flex-end;
-}
-
-.cinematic-character {
-    font-size: 42px;
-    position: absolute;
-    right: 18px;
-    bottom: 100%;
-    padding: 5px;
-}
-
-.pause-button {
-    padding: 9px 14px;
-    font-size: 14px;
-    background: #477C78;
-    border-color: #365F5C;
-}
-
-.cinematic-pause {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    z-index: 5;
-}
-
-/* =================================
-   HOSPITAL GAME HEADER
-================================= */
-
-#hospital-scene {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 15px;
-}
-
-.game-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 20px;
-    background: #F7F1E7;
-    border: 3px solid #477C78;
-}
-
-.game-header h1 {
-    font-size: 23px;
-    color: #365F5C;
-}
-
-.game-header p {
-    margin-top: 5px;
-    font-size: 13px;
-}
-
-.game-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-#welcome-player {
-    font-weight: bold;
-}
-
-.room-title {
-    text-align: center;
-    margin: 18px 0;
-}
-
-/* =================================
-   HOSPITAL ROOM
-================================= */
-
-.hospital-room {
-    width: 100%;
-    max-width: 850px;
-    aspect-ratio: 850 / 520;
-    margin: 0 auto;
-    position: relative;
-    overflow: hidden;
-    background-image: url("assets/environment/hospital-room.png");
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    border: 4px solid #365F5C;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
-.room-label {
-    position: absolute;
-    top: 2%;
-    left: 2%;
-    font-size: clamp(8px, 1.5vw, 12px);
-    color: #F7F1E7;
-    background: #365F5C;
-    padding: 4px 8px;
-    z-index: 2;
-}
-
-/* =================================
-   ROOM OBJECTS
-================================= */
-
-.bed {
-    position: absolute;
-    left: 41%;
-    top: 34%;
-    width: 15%;
-    height: 28%;
-    z-index: 4;
-}
-
-.pillow {
-    position: absolute;
-    top: 5%;
-    left: 8%;
-    width: 30%;
-    height: 22%;
-    background: #F7F1E7;
-    border-radius: 5px;
-}
-
-.patient {
-    position: absolute;
-    left: 30%;
-    top: 15%;
-    font-size: clamp(20px, 4.5vw, 38px);
-    cursor: pointer;
-    z-index: 6;
-}
-
-.monitor {
-    position: absolute;
-    left: 56%;
-    top: 25%;
-    width: 13%;
-    height: 18%;
-    cursor: pointer;
-    z-index: 5;
-}
-
-.monitor span,
-.monitor strong {
-    display: none;
-}
-
-.iv {
-    position: absolute;
-    left: 30%;
-    top: 40%;
-    font-size: clamp(18px, 4vw, 32px);
-    z-index: 5;
-    cursor: pointer;
-}
-
-.nurse-desk {
-    position: absolute;
-    left: 85%;
-    top: 77%;
-    z-index: 8;
-    cursor: pointer;
-}
-
-.patient-file {
-    display: block;
-    font-size: clamp(20px, 4vw, 35px);
-}
-
-.desk-label {
-    display: none;
-}
-
-.nurse {
-    position: absolute;
-    left: 67%;
-    top: 62%;
-    font-size: clamp(24px, 5vw, 42px);
-    z-index: 9;
-    cursor: pointer;
-}
-
-.doctor {
-    position: absolute;
-    left: 50%;
-    top: 78%;
-    font-size: clamp(26px, 5.3vw, 45px);
-    z-index: 10;
-    cursor: default;
-    transform: translate(-50%, -50%);
-    pointer-events: auto;
-}
-
-.door {
-    position: absolute;
-    left: 3%;
-    top: 65%;
-    font-size: clamp(20px, 4vw, 34px);
-    z-index: 3;
-}
-
-/* =================================
-   MOVEMENT HINT
-================================= */
-
-.movement-hint {
-    max-width: 850px;
-    margin: 12px auto;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-/* =================================
-   INTERACTION PANEL
-================================= */
-
-.interaction-panel {
-    position: fixed;
-    z-index: 1000;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-    width: min(90%, 500px);
-    padding: 22px;
-    background: #F7F1E7;
-    border: 4px solid #477C78;
-    box-shadow: 6px 6px 0 #365F5C;
-    text-align: center;
-}
-
-.interaction-panel h3 {
-    margin-bottom: 12px;
-}
-
-.interaction-panel p {
-    line-height: 1.9;
-    margin-bottom: 15px;
-}
-
-/* =================================
-   PAUSE OVERLAY
-================================= */
-
-.pause-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: rgba(41, 77, 72, 0.75);
-}
-
-.pause-card {
-    width: min(100%, 420px);
-    padding: 30px;
-    background: #F7F1E7;
-    border: 4px solid #477C78;
-    box-shadow: 8px 8px 0 #365F5C;
-    text-align: center;
-}
-
-.pause-card h2 {
-    margin-bottom: 15px;
-}
-
-.pause-card p {
-    line-height: 1.9;
-    margin-bottom: 20px;
-}
-
-.pause-card button {
-    width: 100%;
-    margin-top: 10px;
-}
-
-/* =================================
-   RESPONSIVE
-================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Tahoma, sans-serif; background: #D8D0BF; color: #294D48; image-rendering: pixelated; }
+[hidden] { display: none !important; }
+button, input { font-family: inherit; }
+button { cursor: pointer; border: 2px solid #B96651; background: #D98269; color: #F7F1E7; padding: 12px 24px; font-size: 16px; transition: 0.2s ease; }
+button:hover { background: #B96651; transform: translateY(-2px); }
+button:active { transform: translateY(0); }
+.secondary-button { background: #477C78; border-color: #365F5C; }
+.secondary-button:hover { background: #365F5C; }
+.game-page { min-height: 100vh; padding: 20px; }
+.story-screen { min-height: 90vh; display: flex; justify-content: center; align-items: center; }
+.story-intro { width: min(100%, 520px); padding: 40px 28px; background: #F7F1E7; border: 4px solid #477C78; box-shadow: 8px 8px 0 #365F5C; text-align: center; }
+.story-intro h1 { font-size: 36px; margin-bottom: 18px; color: #365F5C; }
+.story-intro p { margin-bottom: 30px; line-height: 1.9; }
+.story-intro label { display: block; margin-bottom: 12px; }
+.story-intro input { display: block; width: 100%; padding: 14px; margin-bottom: 20px; border: 2px solid #477C78; background: white; color: #294D48; font-size: 16px; text-align: center; }
+.story-intro button { width: 100%; margin-top: 10px; }
+.customization-screen { width: min(100%, 650px); margin: auto; padding: 30px 20px; background: #F7F1E7; border: 4px solid #477C78; box-shadow: 8px 8px 0 #365F5C; text-align: center; }
+.character-preview { margin-bottom: 25px; }
+#character-preview { font-size: 100px; margin-bottom: 10px; }
+#outfit-preview { color: #477C78; font-weight: bold; }
+.customization-options h2 { margin-bottom: 12px; }
+.customization-options p { margin-bottom: 24px; line-height: 1.8; }
+.gender-options { display: flex; justify-content: center; gap: 18px; margin-bottom: 25px; }
+.gender-option { width: 150px; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #D8D0BF; color: #294D48; border: 3px solid #477C78; }
+.gender-option.selected { background: #D9E7DF; border: 4px solid #D98269; }
+.gender-emoji { font-size: 55px; }
+#confirm-character { width: 100%; }
+
+/* Original intro cinematic */
+.cinematic-screen { width: min(100%, 950px); margin: 30px auto; }
+.bedroom-scene { min-height: 520px; position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 25px; background: #477C78; border: 5px solid #365F5C; overflow: hidden; }
+.bedroom-character { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); font-size: 100px; }
+.bedroom-character::after { content: "🛏️"; }
+.cinematic-dialogue { position: relative; z-index: 2; width: 100%; min-height: 150px; padding: 24px; background: #F7F1E7; border: 4px solid #365F5C; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.cinematic-dialogue p { line-height: 2; font-size: 17px; }
+.cinematic-dialogue button { align-self: flex-end; }
+.cinematic-character { font-size: 42px; position: absolute; right: 18px; bottom: 100%; padding: 5px; }
+.pause-button { padding: 9px 14px; font-size: 14px; background: #477C78; border-color: #365F5C; }
+.cinematic-pause { position: absolute; top: 15px; left: 15px; z-index: 5; }
+
+/* Hospital header */
+#hospital-scene { width: 100%; max-width: 1100px; margin: 0 auto; padding: 15px; }
+.game-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 15px 20px; background: #F7F1E7; border: 3px solid #477C78; }
+.game-header h1 { font-size: 23px; color: #365F5C; }
+.game-header p { margin-top: 5px; font-size: 13px; }
+.game-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#welcome-player { font-weight: bold; }
+.room-title { text-align: center; margin: 18px 0; }
+
+/* Hospital room */
+.hospital-room { width: 100%; max-width: 850px; aspect-ratio: 850 / 520; margin: 0 auto; position: relative; overflow: hidden; background-image: url("assets/environment/hospital-room.png"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; border: 4px solid #365F5C; touch-action: none; user-select: none; -webkit-user-select: none; }
+.room-label { position: absolute; top: 2%; left: 2%; font-size: clamp(8px, 1.5vw, 12px); color: #F7F1E7; background: #365F5C; padding: 4px 8px; z-index: 2; }
+.bed { position: absolute; left: 41%; top: 34%; width: 15%; height: 28%; z-index: 4; }
+.pillow { position: absolute; top: 5%; left: 8%; width: 30%; height: 22%; background: #F7F1E7; border-radius: 5px; }
+.patient { position: absolute; left: 30%; top: 15%; font-size: clamp(20px, 4.5vw, 38px); cursor: pointer; z-index: 6; }
+.monitor { position: absolute; left: 56%; top: 25%; width: 13%; height: 18%; cursor: pointer; z-index: 5; }
+.monitor span, .monitor strong { display: none; }
+.iv { position: absolute; left: 30%; top: 40%; font-size: clamp(18px, 4vw, 32px); z-index: 5; cursor: pointer; }
+.nurse-desk { position: absolute; left: 85%; top: 77%; z-index: 8; cursor: pointer; }
+.patient-file { display: block; font-size: clamp(20px, 4vw, 35px); cursor: pointer; }
+.desk-label { display: none; }
+.nurse { position: absolute; left: 67%; top: 62%; font-size: clamp(24px, 5vw, 42px); z-index: 9; cursor: pointer; transform: translate(-50%, -50%); }
+.doctor { position: absolute; left: 50%; top: 78%; font-size: clamp(26px, 5.3vw, 45px); z-index: 10; cursor: default; transform: translate(-50%, -50%); pointer-events: auto; }
+.door { position: absolute; left: 3%; top: 65%; font-size: clamp(20px, 4vw, 34px); z-index: 3; }
+
+/* Emergency-room cinematic dialogue */
+.er-dialogue { position: absolute; z-index: 40; right: 3%; bottom: 3%; width: min(94%, 610px); min-height: 142px; padding: 30px 20px 16px; background: #F7F1E7; border: 4px solid #365F5C; box-shadow: 5px 5px 0 rgba(41,77,72,.35); display: flex; flex-direction: column; gap: 12px; }
+.er-dialogue p { font-size: clamp(12px, 1.8vw, 16px); line-height: 2; min-height: 45px; white-space: pre-line; }
+.er-dialogue button { align-self: flex-start; padding: 8px 20px; font-size: 14px; }
+.er-speaker { position: absolute; right: 12px; bottom: calc(100% - 3px); transform: translateY(0); display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 12px; background: #F7F1E7; border: 3px solid #365F5C; border-bottom: 0; min-width: 125px; }
+.er-speaker-avatar { font-size: 34px; line-height: 1; }
+.er-speaker-name { font-size: 13px; font-weight: bold; white-space: nowrap; }
+.vitals-panel { position: absolute; z-index: 35; left: 3%; top: 3%; width: min(48%, 270px); padding: 12px; background: rgba(247,241,231,.97); border: 3px solid #477C78; box-shadow: 4px 4px 0 rgba(41,77,72,.3); direction: ltr; }
+.vitals-heading { text-align: center; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-bottom: 9px; color: #365F5C; }
+.vitals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.vitals-grid > div { background: #D9E7DF; padding: 6px; text-align: center; border: 1px solid #477C78; }
+.vitals-grid span, .vitals-grid small { display: block; font-size: 10px; }
+.vitals-grid strong { display: block; font-size: clamp(15px, 2.4vw, 21px); margin: 2px 0; }
+.movement-hint { max-width: 850px; margin: 12px auto; text-align: center; font-size: 13px; line-height: 1.8; }
+.interaction-panel { position: fixed; z-index: 1000; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(90%, 500px); padding: 22px; background: #F7F1E7; border: 4px solid #477C78; box-shadow: 6px 6px 0 #365F5C; text-align: center; }
+.interaction-panel h3 { margin-bottom: 12px; }
+.interaction-panel p { line-height: 1.9; margin-bottom: 15px; }
+.pause-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(41,77,72,.75); }
+.pause-card { width: min(100%, 420px); padding: 30px; background: #F7F1E7; border: 4px solid #477C78; box-shadow: 8px 8px 0 #365F5C; text-align: center; }
+.pause-card h2 { margin-bottom: 15px; }
+.pause-card p { line-height: 1.9; margin-bottom: 20px; }
+.pause-card button { width: 100%; margin-top: 10px; }
+
+/* Small movement feedback during scripted scene */
+.is-moving { transition: none !important; }
 
 @media (max-width: 600px) {
-    .game-page {
-        padding: 10px;
-    }
-
-    .story-intro {
-        padding: 30px 18px;
-    }
-
-    .story-intro h1 {
-        font-size: 28px;
-    }
-
-    .gender-options {
-        gap: 10px;
-    }
-
-    .gender-option {
-        width: 45%;
-        min-height: 125px;
-        padding: 10px;
-        font-size: 13px;
-    }
-
-    .gender-emoji {
-        font-size: 42px;
-    }
-
-    .bedroom-scene {
-        min-height: 430px;
-        padding: 12px;
-    }
-
-    .cinematic-dialogue {
-        padding: 17px;
-    }
-
-    .cinematic-dialogue p {
-        font-size: 14px;
-    }
-
-    #hospital-scene {
-        padding: 8px;
-    }
-
-    .game-header {
-        padding: 10px;
-    }
-
-    .game-header h1 {
-        font-size: 18px;
-    }
-
-    .game-controls {
-        justify-content: flex-end;
-        gap: 6px;
-    }
-
-    .pause-button {
-        font-size: 12px;
-        padding: 7px 9px;
-    }
-
-    .movement-hint {
-        font-size: 11px;
-    }
+    .game-page { padding: 10px; }
+    .story-intro { padding: 30px 18px; }
+    .story-intro h1 { font-size: 28px; }
+    .gender-options { gap: 10px; }
+    .gender-option { width: 45%; min-height: 125px; padding: 10px; font-size: 13px; }
+    .gender-emoji { font-size: 42px; }
+    .bedroom-scene { min-height: 430px; padding: 12px; }
+    .cinematic-dialogue { padding: 17px; }
+    .cinematic-dialogue p { font-size: 14px; }
+    #hospital-scene { padding: 8px; }
+    .game-header { padding: 10px; }
+    .game-header h1 { font-size: 18px; }
+    .game-controls { justify-content: flex-end; gap: 6px; }
+    .pause-button { font-size: 12px; padding: 7px 9px; }
+    .movement-hint { font-size: 11px; }
+    .er-dialogue { right: 2%; bottom: 2%; width: 96%; min-height: 128px; padding: 25px 12px 10px; gap: 8px; }
+    .er-dialogue p { font-size: 12px; line-height: 1.8; min-height: 38px; }
+    .er-speaker { right: 8px; }
+    .er-speaker-avatar { font-size: 29px; }
+    .er-speaker-name { font-size: 11px; }
+    .vitals-panel { width: 53%; padding: 7px; }
+    .vitals-grid { gap: 5px; }
+    .vitals-grid > div { padding: 4px; }
+    .vitals-grid span, .vitals-grid small { font-size: 8px; }
 }
